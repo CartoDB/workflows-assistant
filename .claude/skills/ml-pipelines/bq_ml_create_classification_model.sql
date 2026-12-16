@@ -15,12 +15,12 @@ BEGIN
     CREATE TEMPORARY TABLE `WORKFLOW_038a17df087b8c28_c9e429d6b6a47020_match`
     AS
       SELECT *
-      FROM `cartobq.docs.telco_churn_ca_template`
+      FROM `carto-workflows-templates.docs.telco_churn_ca_template`
       WHERE churn_label IS NOT NULL;
     CREATE TEMPORARY TABLE `WORKFLOW_038a17df087b8c28_c9e429d6b6a47020_unmatch`
     AS
       SELECT *
-      FROM `cartobq.docs.telco_churn_ca_template`
+      FROM `carto-workflows-templates.docs.telco_churn_ca_template`
       WHERE NOT churn_label IS NOT NULL;
     END;
     BEGIN
@@ -44,7 +44,7 @@ BEGIN
     BEGIN
     CALL `cartodb-on-gcp-pm-team.workflows_temp`.__proc_createclassificationmodel_62852545(
       'WORKFLOW_038a17df087b8c28_d2c0f4a30a6a1490_result',
-      '''cartobq.docs.telco_churn_ca_predicted''',
+      '''carto-workflows-templates.docs.telco_churn_ca_predicted''',
       'customer_id',
       'churn_label',
       'LOGISTIC_REG',

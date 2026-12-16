@@ -15,7 +15,7 @@ BEGIN
     CREATE TEMPORARY TABLE `WORKFLOW_f2d82bd349c7b954_2354fb965b7cbcd5_match`
     AS
       SELECT *
-      FROM `cartobq.docs.hotel_sales_usa`
+      FROM `carto-workflows-templates.docs.hotel_sales_usa`
       WHERE
         Date < CAST ('2018-01-01' AS date);
     END;
@@ -23,7 +23,7 @@ BEGIN
     CALL `cartodb-on-gcp-pm-team.workflows_temp`.__proc_createforecastmodel_13968708(
       'WORKFLOW_f2d82bd349c7b954_2354fb965b7cbcd5_match',
       null,
-      '''cartobq.docs.forecast_template_model''',
+      '''carto-workflows-templates.docs.forecast_template_model''',
       'ARIMA_PLUS',
       'Location',
       'Date',
@@ -53,8 +53,8 @@ BEGIN
     );
     END;
     BEGIN
-    DROP TABLE IF EXISTS `cartobq.docs.hotel_sales_usa_predictions_2018`;
-    CREATE TABLE IF NOT EXISTS `cartobq.docs.hotel_sales_usa_predictions_2018`
+    DROP TABLE IF EXISTS `carto-workflows-templates.docs.hotel_sales_usa_predictions_2018`;
+    CREATE TABLE IF NOT EXISTS `carto-workflows-templates.docs.hotel_sales_usa_predictions_2018`
     AS
       SELECT * FROM `WORKFLOW_f2d82bd349c7b954_950aee5ce7ceaae0_output_table`;
     END;
